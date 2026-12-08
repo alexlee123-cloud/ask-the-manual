@@ -47,8 +47,15 @@ def build_user_message(question: str, hits: list[Hit]) -> str:
     return f"<excerpts>\n{format_excerpts(hits)}\n</excerpts>\n\nQuestion: {question}"
 
 
-def ask(question: str, k: int = config.TOP_K, client=None, collection=None, machines: list[str] | None = None) -> Answer:
-    hits = search(question, k=k, collection=collection, machines=machines)
+def ask(
+    question: str,
+    k: int = config.TOP_K,
+    client=None,
+    collection=None,
+    machines: list[str] | None = None,
+    **search_options,
+) -> Answer:
+    hits = search(question, k=k, collection=collection, machines=machines, **search_options)
     if not hits:
         return Answer(NOT_FOUND)
 

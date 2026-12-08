@@ -31,6 +31,12 @@ MODEL = os.getenv("ATM_MODEL", "claude-opus-5-5")
 EFFORT = os.getenv("ATM_EFFORT", "low")
 TOP_K = int(os.getenv("ATM_TOP_K", "8"))
 
+# Search: "hybrid" (vector + BM25 keyword, fused by rank) or "vector" only.
+SEARCH_MODE = os.getenv("ATM_SEARCH", "hybrid")
+# Limit the search to the machine a question names ("the lathe", "a VF-2").
+AUTO_MACHINE = os.getenv("ATM_AUTO_MACHINE", "1").lower() not in {"0", "false", "no"}
+RRF_K = 60  # standard reciprocal-rank-fusion constant
+
 # Chunking: roughly 200-300 words per chunk, with overlap so a step that
 # spans a boundary still lands whole in at least one chunk.
 CHUNK_CHARS = int(os.getenv("ATM_CHUNK_CHARS", "1500"))

@@ -153,3 +153,34 @@ def test_wrong_manuals_folder_fails_loudly(tmp_path, monkeypatch):
         default_source()
     monkeypatch.setattr(config, "MANUALS_DIR_SET", False)
     assert default_source() == config.SAMPLES_DIR
+
+
+def test_keyword_search_matches_exact_terms():
+    from atm.retrieve import BM25, tokenize
+
+    assert "[offset]" not in tokenize("Press [OFFSET]") and "offset" in tokenize("Press [OFFSET]")
+    assert "1910.147" in tokenize("29 CFR 1910.147")
+    bm = BM25(["grease the chuck weekly", "spindle warm-up program", "tailstock pressure 120 psi"])
+    scores = bm.scores("tailstock psi")
+    assert scores.index(max(scores)) == 2
+
+
+def test_detect_machines():
+    from atm.retrieve import detect_machines
+
+    assert detect_machines("How often should I grease the lathe chuck?") == ["haas-lathe", "general-safety"]
+    assert detect_machines("Spindle speed on a VF-2 mill?") == ["haas-mill", "general-safety"]
+    assert detect_machines("Who may remove a lock?") is None
+    assert detect_machines("Mill versus lathe coolant?") is None
+
+
+def test_hybrid_search_finds_the_right_section(collection):
+    hits = search("impeller nut torque ft-lb", k=3, collection=collection, mode="hybrid")
+    assert any(h.location == "section: Mechanical Seal Replacement" for h in hits)
+    assert len({(h.location, h.text) for h in hits}) == len(hits)  # no duplicates after fusion
+
+
+def test_auto_machine_filter_is_skipped_when_that_machine_is_not_indexed(collection):
+    # The sample index has no lathe manual, so naming a lathe must not filter everything out.
+    hits = search("lathe impeller nut torque", k=3, collection=collection, auto_machine=True)
+    assert len(hits) == 3
