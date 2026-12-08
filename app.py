@@ -67,7 +67,11 @@ with st.sidebar:
         machines_available,
         format_func=lambda m: MACHINE_LABELS.get(m, m),
         placeholder="All manuals",
+        help="Leave empty to search everything. A question that names one machine "
+        "(\"the lathe\", \"a VF-2 mill\") is limited to that machine's manual plus the safety documents automatically.",
     )
+    search_label = "keyword + meaning (hybrid)" if config.SEARCH_MODE == "hybrid" else "meaning only (vector)"
+    st.caption(f"Search: {search_label}, top {config.TOP_K} excerpts")
 
 if not os.getenv("ANTHROPIC_API_KEY"):
     st.warning("No API key found. Add `ANTHROPIC_API_KEY=...` to the `.env` file in this folder, then restart the app.")

@@ -1,10 +1,45 @@
-question,expected_contains,expected_location,answerable
-How often should I grease the lathe chuck?,weekly,"Haas Lathe Operator's Manual (NGC, 2023), PDF p. 155",yes
-When should I run the spindle warm-up program on the Haas mill?,idle|warm-up,"Haas Mill Operator's Manual (NGC, 2022), PDF p. 126",yes
-How do I view the tool offsets on the Haas mill?,[OFFSET],"Haas Mill Operator's Manual (NGC, 2022), PDF p. 187",yes
-Can I use plain water as coolant on a Haas machine?,plain water,"Haas Mill Operator's Manual (NGC, 2022), PDF p. 37|Haas Lathe Operator's Manual (NGC, 2023), PDF p. 37",yes
-How often must energy control procedures be inspected?,annual,"OSHA 3120: Control of Hazardous Energy (Lockout/Tagout), PDF p. 12",yes
-When is lockout/tagout retraining required under 1910.147?,job assignment,"29 CFR 1910.147: The Control of Hazardous Energy (Lockout/Tagout), PDF p. 7",yes
-How is lockout protection handled during a shift change?,shift,"29 CFR 1910.147: The Control of Hazardous Energy (Lockout/Tagout), PDF p. 10",yes
-What is the price of a new Haas VF-2 mill?,,,no
-How do I replace the timing belt on a Bridgeport mill?,,,no
+question,expected_contains,expected_location,answerable,machine
+How often should I grease the lathe chuck?,weekly,"Haas Lathe Operator's Manual (NGC, 2023), PDF p. 155",yes,lathe
+When should I run the spindle warm-up program on the Haas mill?,idle|warm-up,"Haas Mill Operator's Manual (NGC, 2022), PDF p. 126",yes,mill
+How do I view the tool offsets on the Haas mill?,[OFFSET],"Haas Mill Operator's Manual (NGC, 2022), PDF p. 187",yes,mill
+Can I use plain water as coolant on a Haas machine?,plain water,"Haas Mill Operator's Manual (NGC, 2022), PDF p. 37|Haas Lathe Operator's Manual (NGC, 2023), PDF p. 37",yes,both
+How often must energy control procedures be inspected?,annual,"OSHA 3120: Control of Hazardous Energy (Lockout/Tagout), PDF p. 12",yes,safety
+When is lockout/tagout retraining required under 1910.147?,job assignment,"29 CFR 1910.147: The Control of Hazardous Energy (Lockout/Tagout), PDF p. 7",yes,safety
+How is lockout protection handled during a shift change?,shift,"29 CFR 1910.147: The Control of Hazardous Energy (Lockout/Tagout), PDF p. 10|OSHA 3120: Control of Hazardous Energy (Lockout/Tagout), PDF p. 22",yes,safety
+How often should the Lexan windows on a Haas mill be replaced?,7 years,"Haas Mill Operator's Manual (NGC, 2022), PDF p. 28|Haas Lathe Operator's Manual (NGC, 2023), PDF p. 29",yes,both
+How do I check that the door safety interlock works?,100 RPM,"Haas Mill Operator's Manual (NGC, 2022), PDF p. 28|Haas Lathe Operator's Manual (NGC, 2023), PDF p. 29",yes,both
+What is the spindle maximum manual speed for a Haas mill?,5000,"Haas Mill Operator's Manual (NGC, 2022), PDF p. 36|Haas Lathe Operator's Manual (NGC, 2023), PDF p. 36",yes,both
+What are the steps to power on a Haas mill for the first time?,POWER UP,"Haas Mill Operator's Manual (NGC, 2022), PDF p. 125",yes,mill
+What does Safe Run mode do?,crash,"Haas Mill Operator's Manual (NGC, 2022), PDF p. 142|Haas Lathe Operator's Manual (NGC, 2023), PDF p. 136",yes,both
+How should I care for tool holders and pull studs?,pull stud,"Haas Mill Operator's Manual (NGC, 2022), PDF p. 146",yes,mill
+What kind of pull studs should never be used on a Haas spindle?,right-angle|90-degree,"Haas Mill Operator's Manual (NGC, 2022), PDF p. 146",yes,mill
+How do I find the line of G-code that caused the last program error?,[F4]|F4,"Haas Mill Operator's Manual (NGC, 2022), PDF p. 142|Haas Lathe Operator's Manual (NGC, 2023), PDF p. 135",yes,both
+How do I read the coolant level gauge on the control?,black arrow|1/1,"Haas Mill Operator's Manual (NGC, 2022), PDF p. 88|Haas Lathe Operator's Manual (NGC, 2023), PDF p. 84",yes,both
+What does the tool release button do and when is it safe to press it?,tool release,"Haas Mill Operator's Manual (NGC, 2022), PDF p. 42",yes,mill
+What does the FEED HOLD button stop?,axis motion,"Haas Mill Operator's Manual (NGC, 2022), PDF p. 58|Haas Mill Operator's Manual (NGC, 2022), PDF p. 71|Haas Lathe Operator's Manual (NGC, 2023), PDF p. 65",yes,both
+What is the warranty period on a new Haas CNC machine?,one (1) year|one year|1 year,"Haas Mill Operator's Manual (NGC, 2022), PDF p. 5|Haas Lathe Operator's Manual (NGC, 2023), PDF p. 5",yes,both
+How do I remove the chuck from a Haas lathe?,drawtube,"Haas Lathe Operator's Manual (NGC, 2023), PDF p. 153",yes,lathe
+"When installing a lathe chuck, how far do I back it off the drawtube?",1/4 turn,"Haas Lathe Operator's Manual (NGC, 2023), PDF p. 153",yes,lathe
+Can I use chuck jaw extensions on the lathe?,jaw extensions|Do not,"Haas Lathe Operator's Manual (NGC, 2023), PDF p. 41|Haas Lathe Operator's Manual (NGC, 2023), PDF p. 28",yes,lathe
+What is the minimum hydraulic tailstock operating pressure?,120 psi,"Haas Lathe Operator's Manual (NGC, 2023), PDF p. 165",yes,lathe
+How is the tailstock held in place on an ST-10?,lock lever,"Haas Lathe Operator's Manual (NGC, 2023), PDF p. 164",yes,lathe
+How do I install a collet on the lathe?,collet adapter,"Haas Lathe Operator's Manual (NGC, 2023), PDF p. 155",yes,lathe
+What does an authorized employee mean under the lockout/tagout standard?,locks out|tags out,"29 CFR 1910.147: The Control of Hazardous Energy (Lockout/Tagout), PDF p. 2",yes,safety
+Does lockout/tagout apply to cord and plug equipment?,unplug|plug,"29 CFR 1910.147: The Control of Hazardous Energy (Lockout/Tagout), PDF p. 2|OSHA 3120: Control of Hazardous Energy (Lockout/Tagout), PDF p. 9",yes,safety
+How strong must a lockout or tagout device attachment be?,50 pounds|50-pound,"29 CFR 1910.147: The Control of Hazardous Energy (Lockout/Tagout), PDF p. 6|OSHA 3120: Control of Hazardous Energy (Lockout/Tagout), PDF p. 19",yes,safety
+Who may remove a lockout or tagout device?,employee who applied,"29 CFR 1910.147: The Control of Hazardous Energy (Lockout/Tagout), PDF p. 9",yes,safety
+What must be done before lockout devices are removed and energy is restored?,removed|inspect|work area,"29 CFR 1910.147: The Control of Hazardous Energy (Lockout/Tagout), PDF p. 8|OSHA 3120: Control of Hazardous Energy (Lockout/Tagout), PDF p. 21",yes,safety
+What must the employer and an outside contractor do when the contractor services machines?,inform each other,"OSHA 3120: Control of Hazardous Energy (Lockout/Tagout), PDF p. 22|29 CFR 1910.147: The Control of Hazardous Energy (Lockout/Tagout), PDF p. 9",yes,safety
+How should a group lockout be handled when a crew services a machine?,group lockout,"29 CFR 1910.147: The Control of Hazardous Energy (Lockout/Tagout), PDF p. 10|OSHA 3120: Control of Hazardous Energy (Lockout/Tagout), PDF p. 22",yes,safety
+Are minor servicing tasks during normal production covered by lockout/tagout?,"routine, repetitive|minor servicing","OSHA 3120: Control of Hazardous Energy (Lockout/Tagout), PDF p. 10|OSHA 3120: Control of Hazardous Energy (Lockout/Tagout), PDF p. 11|29 CFR 1910.147: The Control of Hazardous Energy (Lockout/Tagout), PDF p. 2",yes,safety
+What is the first step in a lockout sequence?,notify,"29 CFR 1910.147: The Control of Hazardous Energy (Lockout/Tagout), PDF p. 11|29 CFR 1910.147: The Control of Hazardous Energy (Lockout/Tagout), PDF p. 8",yes,safety
+How must an authorized employee verify that a machine is isolated?,verify|verification,"29 CFR 1910.147: The Control of Hazardous Energy (Lockout/Tagout), PDF p. 8|OSHA 3120: Control of Hazardous Energy (Lockout/Tagout), PDF p. 11",yes,safety
+Why are tags considered less protective than locks?,warning devices,"29 CFR 1910.147: The Control of Hazardous Energy (Lockout/Tagout), PDF p. 7|OSHA 3120: Control of Hazardous Energy (Lockout/Tagout), PDF p. 18",yes,safety
+What is the price of a new Haas VF-2 mill?,,,no,
+How do I replace the timing belt on a Bridgeport mill?,,,no,
+What is the torque spec for the spindle drawbar on a Mazak lathe?,,,no,
+What spindle speed should I use to cut 6061 aluminum with a half-inch carbide end mill?,,,no,
+What is the OSHA fine for a lockout/tagout violation in 2026?,,,no,
+What PPE do I need for MIG welding?,,,no,
+How often should I change the hydraulic oil in a Haas ST-30?,,,no,
+What is the phone number of the nearest Haas Factory Outlet in Milwaukee?,,,no,
